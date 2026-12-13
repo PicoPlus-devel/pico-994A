@@ -727,6 +727,7 @@ Built for every RP2350 configuration `pico_shared` supports:
 | 17 | Pico Computer 3 |
 | 18 | PCB for the Waveshare RP2350-PiZero |
 | 19 | Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](#fruit-jam-touch-deck) |
+| 20 | [PicoPocket and PicoPocket Royale](#picopocket-and-picopocket-royale) handhelds |
 
 HW_CONFIG 3 and 4 are RP2040-only boards; 11 is a deprecated pinout.
 
@@ -822,6 +823,31 @@ There is no HDMI output. It runs the HW_CONFIG 19 build: flash
 - **USB:** the USB-C port of the Fruit Jam appears on a computer as a serial port that
   carries the emulator's log messages, and in USB drive mode also as a drive.
 - The touch screen and the buttons of the Touch Deck are not used.
+
+### PicoPocket and PicoPocket Royale
+
+The [PicoPocket and PicoPocket Royale](https://github.com/Megazoids-Hut/PicoPocket-Royale)
+are handhelds by Megazoid's Hut, built around a Raspberry Pi Pico 2, with a 320x240 display,
+a D-pad, four buttons, a speaker and a microSD card slot. Both run the HW_CONFIG 20 build:
+flash `pico994A_PicoPocket_arm.uf2`. Only the Pico 2 (RP2350) versions of the handhelds are
+supported.
+
+- **Buttons:** the D-pad is Joystick 1, A and B fire. X is START (types **2**) and Y is
+  SELECT (types **1**), so Y + X opens the settings menu.
+- **Colors:** the display of the PicoPocket (2 inch) needs its colors inverted, the display
+  of the PicoPocket Royale (2.8 inch) does not. Colors are not inverted by default. If the
+  picture looks like a photographic negative, set **Invert Colors** in the settings menu to
+  ON. The choice is stored in `/lcd.txt` on the SD card and applies to every emulator and to
+  [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader). The file can also be
+  written on a computer: the line `INVERT=1` inverts the colors, `INVERT=0` does not.
+- **Video:** as on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck).
+- **Sound:** through the speaker, and on the PicoPocket Royale also through the headphone
+  jack, at a fixed level. There is no volume setting.
+- **No PSRAM:** the features that need PSRAM are off, see [Memory](#memory).
+- **Serial keyboard:** on GPIO 0 (TX) and GPIO 1 (RX) of the expansion connector.
+
+Support for these handhelds was contributed by Gavin Knight
+([DynaMight1124](https://github.com/DynaMight1124)).
 
 ## Memory
 

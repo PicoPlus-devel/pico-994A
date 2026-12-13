@@ -23,6 +23,7 @@
 #include "tusb.h"
 
 #include "gamepad.h"
+#include "gpio_gamepad.h"
 #include "menu.h"
 #include "nespad.h"
 #include "wiipad.h"
@@ -1401,14 +1402,15 @@ static void update_ti_joysticks(void)
         auto &gp = io::getCurrentGamePadState(i);
         if (i == 0) usbConnected = gp.isConnected();
 
-        int v = (gp.buttons & io::GamePadState::Button::LEFT   ? LEFT   : 0) |
-                (gp.buttons & io::GamePadState::Button::RIGHT  ? RIGHT  : 0) |
-                (gp.buttons & io::GamePadState::Button::UP     ? UP     : 0) |
-                (gp.buttons & io::GamePadState::Button::DOWN   ? DOWN   : 0) |
-                (gp.buttons & io::GamePadState::Button::A      ? A      : 0) |
-                (gp.buttons & io::GamePadState::Button::B      ? B      : 0) |
-                (gp.buttons & io::GamePadState::Button::SELECT ? SELECT : 0) |
-                (gp.buttons & io::GamePadState::Button::START  ? START  : 0);
+        const auto buttons = gp.buttons | (i == 0 ? io::readGpioGamePad() : 0);
+        int v = (buttons & io::GamePadState::Button::LEFT   ? LEFT   : 0) |
+                (buttons & io::GamePadState::Button::RIGHT  ? RIGHT  : 0) |
+                (buttons & io::GamePadState::Button::UP     ? UP     : 0) |
+                (buttons & io::GamePadState::Button::DOWN   ? DOWN   : 0) |
+                (buttons & io::GamePadState::Button::A      ? A      : 0) |
+                (buttons & io::GamePadState::Button::B      ? B      : 0) |
+                (buttons & io::GamePadState::Button::SELECT ? SELECT : 0) |
+                (buttons & io::GamePadState::Button::START  ? START  : 0);
 
 #if NES_PIN_CLK != -1
         if (usbConnected)
