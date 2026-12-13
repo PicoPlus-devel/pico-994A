@@ -25,7 +25,7 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 > RP2350 only. The original Raspberry Pi Pico (RP2040) does not have enough memory for the
 > TI-99/4A.
 
-# Next release
+# v0.5
 
 ## What's new
 
