@@ -23,6 +23,7 @@
 #include "tusb.h"
 
 #include "gamepad.h"
+#include "gpio_gamepad.h"
 #include "menu.h"
 #include "nespad.h"
 #include "wiipad.h"
@@ -125,7 +126,7 @@ const int8_t g_settings_visibility_ti99[MOPT_COUNT] = {
     [MOPT_FONT_COLOR]                = 1,
     [MOPT_FONT_BACK_COLOR]           = 1,
     [MOPT_FRUITJAM_VUMETER]          = ENABLE_VU_METER,
-    [MOPT_FRUITJAM_VOLUME_CONTROL]   = (HW_CONFIG == 8),
+    [MOPT_FRUITJAM_VOLUME_CONTROL]   = (HW_CONFIG == 8 || HW_CONFIG == 19),
     [MOPT_DMG_PALETTE]               = 0,
     [MOPT_BORDER_MODE]               = 0,
     [MOPT_RAPID_FIRE_ON_A]           = 0,
@@ -484,13 +485,7 @@ static void build_palette(void)
         uint8_t r = TMS9918A_palette[i * 3 + 0];
         uint8_t g = TMS9918A_palette[i * 3 + 1];
         uint8_t b = TMS9918A_palette[i * 3 + 2];
-#if HSTX
-        // HSTX framebuffer is RGB555
-        ti99_palette[i] = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
-#else
-        // PicoDVI framebuffer is RGB444 in the low 12 bits
-        ti99_palette[i] = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
-#endif
+        ti99_palette[i] = FRENS_RGB(r, g, b); // RGB555 (HDMI, LCD) or RGB444 (PicoDVI)
     }
 }
 
@@ -500,11 +495,7 @@ static void build_palette(void)
 // area is refreshed once per frame.
 static inline WORD *get_display_line(int y)
 {
-#if HSTX
-    return hstx_getlineFromFramebuffer(y);
-#else
-    return &Frens::framebuffer[y * 320];
-#endif
+    return Frens::Video::fbLine(y);
 }
 
 // Top and bottom margins take the backdrop colour, so the picture sits inside a border
@@ -1411,14 +1402,15 @@ static void update_ti_joysticks(void)
         auto &gp = io::getCurrentGamePadState(i);
         if (i == 0) usbConnected = gp.isConnected();
 
-        int v = (gp.buttons & io::GamePadState::Button::LEFT   ? LEFT   : 0) |
-                (gp.buttons & io::GamePadState::Button::RIGHT  ? RIGHT  : 0) |
-                (gp.buttons & io::GamePadState::Button::UP     ? UP     : 0) |
-                (gp.buttons & io::GamePadState::Button::DOWN   ? DOWN   : 0) |
-                (gp.buttons & io::GamePadState::Button::A      ? A      : 0) |
-                (gp.buttons & io::GamePadState::Button::B      ? B      : 0) |
-                (gp.buttons & io::GamePadState::Button::SELECT ? SELECT : 0) |
-                (gp.buttons & io::GamePadState::Button::START  ? START  : 0);
+        const auto buttons = gp.buttons | (i == 0 ? io::readGpioGamePad() : 0);
+        int v = (buttons & io::GamePadState::Button::LEFT   ? LEFT   : 0) |
+                (buttons & io::GamePadState::Button::RIGHT  ? RIGHT  : 0) |
+                (buttons & io::GamePadState::Button::UP     ? UP     : 0) |
+                (buttons & io::GamePadState::Button::DOWN   ? DOWN   : 0) |
+                (buttons & io::GamePadState::Button::A      ? A      : 0) |
+                (buttons & io::GamePadState::Button::B      ? B      : 0) |
+                (buttons & io::GamePadState::Button::SELECT ? SELECT : 0) |
+                (buttons & io::GamePadState::Button::START  ? START  : 0);
 
 #if NES_PIN_CLK != -1
         if (usbConnected)
@@ -1476,7 +1468,7 @@ static void update_ti_joysticks(void)
                 {
                     settings.flags.displayFrameRate = !settings.flags.displayFrameRate;
                 }
-#if HW_CONFIG == 8
+#if HW_CONFIG == 8 || HW_CONFIG == 19
                 else if (pushed & LEFT)
                 {
                     settings.fruitjamVolumeLevel = std::max((int8_t)-63, (int8_t)(settings.fruitjamVolumeLevel - 1));
@@ -1499,9 +1491,11 @@ static void update_ti_joysticks(void)
                 {
 #if EXT_AUDIO_IS_ENABLED && !HSTX
                     settings.flags.useExtAudio = !settings.flags.useExtAudio;
-#else
+#elif !FRENS_LCD
                     settings.flags.useExtAudio = 0;
 #endif
+                    // On the LCD (FRENS_LCD) sound always goes to the DAC: there is no HDMI audio to
+                    // switch to.
                 }
 #if ENABLE_VU_METER
                 else if (pushed & RIGHT)
@@ -1537,12 +1531,7 @@ static void processPerFrame(void)
 #if NES_PIN_CLK != -1
     nespad_read_start();
 #endif
-    auto count =
-#if !HSTX
-        dvi_->getFrameCounter();
-#else
-        hstx_getframecounter();
-#endif
+    auto count = Frens::Video::frameCount();
     Frens::blinkLed((count / 60) & 1);
 #if NES_PIN_CLK != -1
     nespad_read_finish();
@@ -1663,7 +1652,7 @@ int main()
     printf("pico-994A (TI-99/4A) %s\n", SWVERSION);
     printf("Build date: %s  time: %s\n", __DATE__, __TIME__);
     printf("CPU freq: %d kHz\n", clock_get_hz(clk_sys) / 1000);
-#if HSTX
+#if FRENS_HDMI
     printf("HSTX freq: %d\n", clock_get_hz(clk_hstx) / 1000);
 #endif
     printf("Stack size: %d bytes\n", PICO_STACK_SIZE);

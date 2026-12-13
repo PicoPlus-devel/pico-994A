@@ -4,6 +4,7 @@
 and variants), based on the [DS994a](https://github.com/wavemotion-dave/DS994a) emulation core
 by wavemotion-dave. Cartridges, disks and tapes are loaded from an SD card, video and audio go
 out over HDMI or DVI, and a USB keyboard works as the TI keyboard.
+Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
 [Binaries for every board configuration are at the end of this page](#downloads___).
 
@@ -23,6 +24,14 @@ out over HDMI or DVI, and a USB keyboard works as the TI keyboard.
 > [!IMPORTANT]
 > RP2350 only. The original Raspberry Pi Pico (RP2040) does not have enough memory for the
 > TI-99/4A.
+
+# Next release
+
+## What's new
+
+- **Adafruit Fruit Jam Touch Deck.** The emulator now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-994A#fruit-jam-touch-deck).
+- **PicoPocket and PicoPocket Royale.** The emulator now runs on these handhelds (Raspberry Pi Pico 2 versions), using their own display, buttons and speaker. If the colors look wrong, switch on Invert Colors in the settings menu. See [PicoPocket and PicoPocket Royale](https://github.com/PicoPlus-devel/pico-994A/blob/main/README.md#picopocket-and-picopocket-royale).
+- **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
 
 # v0.4_bl
 
@@ -140,6 +149,8 @@ boards and their pinouts are the same, but pico-994A runs on RP2350 boards only.
 |:--|:--|
 | Adafruit Metro RP2350 | [pico994A_AdafruitMetroRP2350_arm.uf2](https://github.com/PicoPlus-devel/pico-994A/releases/latest/download/pico994A_AdafruitMetroRP2350_arm.uf2) |
 | Adafruit Fruit Jam | [pico994A_AdafruitFruitJam_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-994A/releases/latest/download/pico994A_AdafruitFruitJam_arm_piousb.uf2) |
+| Adafruit Fruit Jam with the Fruit Jam Touch Deck | [pico994A_AdafruitFruitJamTouchDeck_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-994A/releases/latest/download/pico994A_AdafruitFruitJamTouchDeck_arm_piousb.uf2) |
+| PicoPocket and PicoPocket Royale | [pico994A_PicoPocket_arm.uf2](https://github.com/PicoPlus-devel/pico-994A/releases/latest/download/pico994A_PicoPocket_arm.uf2) |
 | Adafruit Feather RP2350 + TLV320DAC3100 | [pico994A_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-994A/releases/latest/download/pico994A_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2) |
 | Waveshare RP2350-PiZero | [pico994A_WaveShareRP2350PiZero_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-994A/releases/latest/download/pico994A_WaveShareRP2350PiZero_arm_piousb.uf2) |
 
