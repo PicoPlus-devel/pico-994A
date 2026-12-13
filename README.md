@@ -6,6 +6,7 @@
 It is based on the [DS994a](https://github.com/wavemotion-dave/DS994a) emulation core by
 Dave Bernazzani (wavemotion-dave), integrated with the video, audio, menu, and SD card
 framework from [pico-infonesPlus](https://github.com/PicoPlus-devel/pico-infonesPlus).
+Besides HDMI, LCD screens are supported, starting with the [Fruit Jam Touch Deck](#fruit-jam-touch-deck) and the [PicoPocket handhelds](#picopocket-and-picopocket-royale).
 
 > [!IMPORTANT]
 > RP2350 only (Pico 2 and variants). The RP2040 is not supported - the TI-99/4A needs

@@ -4,6 +4,7 @@
 and variants), based on the [DS994a](https://github.com/wavemotion-dave/DS994a) emulation core
 by wavemotion-dave. Cartridges, disks and tapes are loaded from an SD card, video and audio go
 out over HDMI or DVI, and a USB keyboard works as the TI keyboard.
+Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
 [Binaries for every board configuration are at the end of this page](#downloads___).
 
