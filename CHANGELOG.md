@@ -1,5 +1,7 @@
 # CHANGELOG
 
+**v0.5** adds support for the Adafruit Fruit Jam Touch Deck and the PicoPocket handhelds, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+
 **pico-994A** is a Texas Instruments TI-99/4A emulator for RP2350 boards (Raspberry Pi Pico 2
 and variants), based on the [DS994a](https://github.com/wavemotion-dave/DS994a) emulation core
 by wavemotion-dave. Cartridges, disks and tapes are loaded from an SD card, video and audio go
