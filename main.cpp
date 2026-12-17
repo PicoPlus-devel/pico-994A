@@ -126,7 +126,7 @@ const int8_t g_settings_visibility_ti99[MOPT_COUNT] = {
     [MOPT_FONT_COLOR]                = 1,
     [MOPT_FONT_BACK_COLOR]           = 1,
     [MOPT_FRUITJAM_VUMETER]          = ENABLE_VU_METER,
-    [MOPT_FRUITJAM_VOLUME_CONTROL]   = (HW_CONFIG == 8 || HW_CONFIG == 19),
+    [MOPT_VOLUME_CONTROL]            = FRENS_VOLUME_CONTROL,
     [MOPT_DMG_PALETTE]               = 0,
     [MOPT_BORDER_MODE]               = 0,
     [MOPT_RAPID_FIRE_ON_A]           = 0,
@@ -1468,16 +1468,16 @@ static void update_ti_joysticks(void)
                 {
                     settings.flags.displayFrameRate = !settings.flags.displayFrameRate;
                 }
-#if HW_CONFIG == 8 || HW_CONFIG == 19
+#if FRENS_VOLUME_CONTROL
                 else if (pushed & LEFT)
                 {
-                    settings.fruitjamVolumeLevel = std::max((int8_t)-63, (int8_t)(settings.fruitjamVolumeLevel - 1));
-                    EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+                    settings.volumeLevel = std::max((int8_t)FRENS_VOLUME_MIN, (int8_t)(settings.volumeLevel - 1));
+                    Frens::setVolume(settings.volumeLevel);
                 }
                 else if (pushed & RIGHT)
                 {
-                    settings.fruitjamVolumeLevel = std::min((int8_t)23, (int8_t)(settings.fruitjamVolumeLevel + 1));
-                    EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+                    settings.volumeLevel = std::min((int8_t)FRENS_VOLUME_MAX, (int8_t)(settings.volumeLevel + 1));
+                    Frens::setVolume(settings.volumeLevel);
                 }
 #endif
             }
@@ -1705,7 +1705,7 @@ int main()
         }
 
         *ErrorMessage = 0;
-        EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+        Frens::setVolume(settings.volumeLevel);
 
         ti99_free_memory();
         if (ti99_alloc_memory() != 0)
