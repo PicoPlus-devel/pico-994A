@@ -684,7 +684,7 @@ than present and silently inert.
 | SELECT + START | Settings menu (cassette lives here) |
 | SELECT + UP/DOWN | Screen mode |
 | START + A | Toggle FPS display |
-| START + LEFT/RIGHT | Volume of the built-in speaker and audio jack (Fruit Jam only) |
+| START + LEFT/RIGHT | Volume of the speaker or audio jack (Fruit Jam, Feather RP2350 with the TLV320DAC3100, Olimex RP2040-PICO-PC, PicoPocket), as *Volume* in the settings menu |
 | SELECT + LEFT | Switch audio to the line-out jack (Pimoroni Pico DV Demo Base only) |
 | SELECT + RIGHT | Toggle the VU meter (Fruit Jam only) |
 | SELECT + START + UP + A | Reboot into BOOTSEL mode |
@@ -739,7 +739,8 @@ is a carrier board for a Raspberry Pi Pico with an HDMI connector, a microSD car
 USB-A port and an audio jack. Fitted with a Raspberry Pi Pico 2, it runs the HW_CONFIG 15
 build.
 
-- **Sound:** through HDMI and the audio jack at the same time.
+- **Sound:** through HDMI and the audio jack at the same time. *Volume* in the settings
+  menu, or START + LEFT/RIGHT, sets the level of the audio jack.
 - **Keyboard and controllers:** a USB keyboard or controller on the USB-A port. A NES or SNES
   controller can be connected to the UEXT connector: clock on GPIO 5, latch on GPIO 9 and
   data on GPIO 20. There is no second controller port and no Wii Classic controller support.
@@ -840,8 +841,8 @@ four buttons, a speaker and a microSD card slot. The PicoPocket is also describe
 build: flash `pico994A_PicoPocket_arm.uf2`. This emulator needs an RP2350, so it runs only
 on the Pico 2 versions of the handhelds.
 
-- **Buttons:** the D-pad is Joystick 1, A and B fire. X is START (types **2**) and Y is
-  SELECT (types **1**), so Y + X opens the settings menu.
+- **Buttons:** the D-pad is Joystick 1, A and B fire. X (top left) is SELECT
+  (types **1**) and Y (top right) is START (types **2**), so X + Y opens the settings menu.
 - **Colors:** the display of the PicoPocket (2 inch) needs its colors inverted, the display
   of the PicoPocket Royale (2.8 inch) does not. Colors are not inverted by default. If the
   picture looks like a photographic negative, set **Invert Colors** in the settings menu to
@@ -850,7 +851,7 @@ on the Pico 2 versions of the handhelds.
   written on a computer: the line `INVERT=1` inverts the colors, `INVERT=0` does not.
 - **Video:** as on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck).
 - **Sound:** through the speaker, and on the PicoPocket Royale also through the headphone
-  jack, at a fixed level. There is no volume setting.
+  jack. *Volume* in the settings menu, or START + LEFT/RIGHT, sets the level.
 - **No PSRAM:** the features that need PSRAM are off, see [Memory](#memory).
 - **Serial keyboard:** on GPIO 0 (TX) and GPIO 1 (RX) of the expansion connector.
 
