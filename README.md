@@ -841,8 +841,8 @@ four buttons, a speaker and a microSD card slot. The PicoPocket is also describe
 build: flash `pico994A_PicoPocket_arm.uf2`. This emulator needs an RP2350, so it runs only
 on the Pico 2 versions of the handhelds.
 
-- **Buttons:** the D-pad is Joystick 1, A and B fire. X is START (types **2**) and Y is
-  SELECT (types **1**), so Y + X opens the settings menu.
+- **Buttons:** the D-pad is Joystick 1, A and B fire. X (top left) is SELECT
+  (types **1**) and Y (top right) is START (types **2**), so X + Y opens the settings menu.
 - **Colors:** the display of the PicoPocket (2 inch) needs its colors inverted, the display
   of the PicoPocket Royale (2.8 inch) does not. Colors are not inverted by default. If the
   picture looks like a photographic negative, set **Invert Colors** in the settings menu to
