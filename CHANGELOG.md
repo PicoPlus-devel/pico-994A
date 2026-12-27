@@ -1,6 +1,6 @@
 # CHANGELOG
 
-**v0.5** adds support for the Adafruit Fruit Jam Touch Deck and the PicoPocket handhelds, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+**v0.6** adds a graphical menu, with settings, tape and disk screens that open over the running program, three color themes and a splash screen with a tune.
 
 **pico-994A** is a Texas Instruments TI-99/4A emulator for RP2350 boards (Raspberry Pi Pico 2
 and variants), based on the [DS994a](https://github.com/wavemotion-dave/DS994a) emulation core
@@ -27,6 +27,27 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 > RP2350 only. The original Raspberry Pi Pico (RP2040) does not have enough memory for the
 > TI-99/4A.
 
+# v0.6
+
+## What's new
+
+The menu is now graphical. The buttons work as before.
+
+- **Settings.** The settings are grouped, with switches and sliders. While a cartridge is running they open over the picture, which remains visible behind them. The lists of tapes and disks, the question for a tape name, the recently played games, the controller test, USB drive mode and messages have the same look. *Cassette*, *Disk* and *Serial keyboard* are under "Emulator specific".
+- **Cartridge list.** The list uses the full width of the screen.
+- **Themes.** Choose Dark, Light or NES grey with Theme in the settings menu. This replaces the two settings for the text and background color; colors chosen before are no longer used.
+- **Splash screen.** A new splash screen, with a short 8-bit tune. *Startup tune* in the settings menu turns it off.
+- **Button clicks.** The menu can click when a button is pressed. Turn it on with *Button clicks* in the settings menu.
+- **Reboot and System info.** Two new entries in the settings menu. *System info* shows the version, the board configuration, the available space on the SD card, in flash memory and in PSRAM, and a QR code with the link to GitHub.
+
+See [Graphical menu](https://github.com/PicoPlus-devel/pico-994A/blob/main/README.md#graphical-menu).
+
+## Fixes
+
+- **Quit game and Reset game** in the settings menu no longer react to LEFT and RIGHT, only to the play button.
+- The settings menu no longer shows *Save/Load State*, which had no function: save states are not supported yet.
+- PicoPocket: the speaker no longer pops when sound starts and stops.
+
 # v0.5
 
 ## What's new
@@ -36,24 +57,6 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 - **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
 - **Volume.** *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the PicoPocket handhelds, the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level. START + LEFT/RIGHT changes it during a game, as on the Fruit Jam.
 - Includes the changes of v0.4_bl (see [HISTORY.md](https://github.com/PicoPlus-devel/pico-994A/blob/main/HISTORY.md)), which so far were only in pico-bootLoader's SD-card archive.
-
-# v0.4
-
-## What's new
-
-- **Pico Computer 3.** The emulator now runs on the [Pico Computer 3](https://github.com/UKTailwind/Pico-Computer-3): HDMI, sound through HDMI or the audio jack, a USB keyboard and USB controllers on the USB-A ports, PSRAM, and NES or SNES controllers and a Wii Classic controller on the I/O header. The pin assignment may still change. See [Pico Computer 3](https://github.com/PicoPlus-devel/pico-994A#pico-computer-3). Thanks to javavi.
-- **PCB for the Waveshare RP2350-PiZero.** The emulator now runs on a PCB for the Waveshare RP2350-PiZero, designed by szuping: HDMI, sound through HDMI or the audio jack, a USB keyboard or a USB controller on the PIO-USB port, NES and SNES controller ports, and a socket for an ESP32 module that connects Bluetooth controllers through [BlueRetro](https://github.com/darthcloud/blueretro). The PCB design is not yet available. See [PCB with Waveshare RP2350-PiZero](https://github.com/PicoPlus-devel/pico-994A#pcb-with-waveshare-rp2350-pizero).
-
-## Changes
-
-- **NES and SNES controllers on the controller ports are now read with the same timing as a real console**, on all boards. Thanks to javavi.
-- Under pico-bootLoader, the settings menu entry that goes back to the bootloader is now called **Return to boot loader**.
-- **Pico Computer 3** (updated 15 November 2026): the NES and SNES controllers on the I/O header moved to other pins. See [Pico Computer 3](https://github.com/PicoPlus-devel/pico-994A#pico-computer-3) for the new pins, and download `pico994A_PicoComputer3_arm.uf2` again.
-
-## Fixes
-
-- **The picture no longer drops out in DVI mode.** On boards with HSTX video, with *Display Mode* set to DVI, the picture could randomly drop out.
-- **No more flickering lines in DVI mode.** On boards with HSTX video, with *Display Mode* set to DVI, now and then a single line was shown shifted to the right for one frame.
 
 # previous changes
 

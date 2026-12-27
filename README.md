@@ -695,7 +695,7 @@ attached. Neither types anything while it is being held as part of one of the co
 above, so opening the settings menu does not put a 1 into the running game.
 
 The settings menu is opened with SELECT in the cartridge menu, or with SELECT + START while a
-cartridge is running. **Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. The color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is
+cartridge is running. **Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is
 selected.
 
 When the settings menu is opened from the cartridge menu, it also offers **USB drive mode**,
@@ -704,6 +704,29 @@ added without taking the card out. Eject the drive on the computer when finished
 cartridge list is re-read on the way out. On boards where the controllers share the USB port
 with the computer, a USB controller or keyboard cannot be used while the card is mounted, and
 the console restarts afterwards.
+
+***
+
+## Graphical menu
+
+![The graphical menu: cartridge list, settings during a game, list of disks and splash screen](assets/screenshots/menu.png)
+
+- The settings, the lists of tapes and disks, and messages open in a panel. While a cartridge is
+  running, its picture remains visible around and through the panel.
+- **Cassette**, **Disk** and **Serial keyboard** are listed under *Emulator specific*.
+- The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*.
+- A short tune is played with the splash screen. On HDMI and DVI it starts 4 seconds after the
+  video signal, because a monitor needs a few seconds before it shows a picture. Any button closes
+  the splash screen and ends the tune. The tune can be turned off with **Startup tune** in the
+  settings menu.
+- With **Button clicks** in the settings menu, a short click is heard when a button is pressed in
+  the menu. It is off by default.
+- **Reboot** restarts the board. While a cartridge is running the button must be pressed twice,
+  because work that has not been saved is lost. The entry is not present when running under
+  pico-bootLoader, where **Return to boot loader** does the same.
+- **System info** shows the version, the board the program was built for (its name and `HW_CONFIG`
+  number), a QR code that links to this repository, and the available space and size of the SD card,
+  the flash memory and, when it is fitted, PSRAM.
 
 ***
 
@@ -930,6 +953,12 @@ cd pico-994A
 - Support for the **Pico Computer 3** by [javavi](https://github.com/javavi).
 - The **PCB for the Waveshare RP2350-PiZero** was designed by Liu Szuping
   ([szuping](https://github.com/szuping)).
+
+### Use of AI
+
+[Anthropic Claude Opus](https://www.anthropic.com/claude/opus) assisted with the Pico port of the
+DS994a emulation core, code optimizations, the graphical menu with the picture and the tune of its
+splash screen, and the documentation.
 
 See [LICENSE](LICENSE) for the full terms - in particular, the emulation core is used
 under a **non-commercial** licence, which is stricter than the GPL cores in the sibling

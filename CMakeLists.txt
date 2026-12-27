@@ -110,6 +110,7 @@ message("PIO USB support: ${ENABLE_PIO_USB}, using PIO: ${PIO_USB_USE_PIO}")
 add_executable(${projectname}
     main.cpp
     splash.cpp
+    splash_gfx.cpp # the splash of the graphical menu
     DefaultSS444.c
     DefaultSS555.c
 )
@@ -331,6 +332,7 @@ target_include_directories(${projectname} PRIVATE
 add_subdirectory(ti99)
 add_subdirectory(pico_lib/dvi)
 add_subdirectory(pico_lib/util)
+set(FRENS_GFX_MENU 1) # the graphical menu (pico_shared/menu_gfx.h)
 add_subdirectory(pico_shared)
 add_subdirectory(tusb_xinput xinput_host)
 
