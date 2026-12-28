@@ -625,6 +625,41 @@ static inline int16_t __not_in_flash_func(mix_clamp)(int a, int b)
     return (int16_t)v;
 }
 
+#if HSTX
+static int audioFrameLen = 0;   // samples in audioFrameBuf that are not sent yet
+
+// The sound of the frame that was just emulated. Called right after PaceFrames60fps(), so that
+// Frens::soundFrameSamples() always sees the output at the same point.
+static void __not_in_flash_func(send_audio_frame)(void)
+{
+    const int samples = audioFrameLen;
+    if (!samples) return;
+    audioFrameLen = 0;
+#if EXT_AUDIO_IS_ENABLED
+    const bool toDac = settings.flags.useExtAudio || Frens::isHeadPhoneJackConnected();
+#else
+    const bool toDac = false;
+#endif
+    const int count = Frens::soundFrameSamples(samples, toDac);
+    for (int i = 0; i < count; i++)
+    {
+        int l = audioFrameBuf[i * samples / count];
+        int r = l;
+#if ENABLE_VU_METER
+        if (settings.flags.enableVUMeter) addSampleToVUMeter(l);
+#endif
+#if EXT_AUDIO_IS_ENABLED
+        if (toDac)
+        {
+            EXT_AUDIO_ENQUEUE_SAMPLE(l, r);
+            continue;
+        }
+#endif
+        hstx_push_audio_sample(apply_dvi_gain_i32(l), apply_dvi_gain_i32(r));
+    }
+}
+#endif
+
 static void __not_in_flash_func(process_audio_frame)(void)
 {
     const int samples = myConfig.isPAL ? (TI99_AUDIO_SAMPLE_RATE / 50)
@@ -660,25 +695,7 @@ static void __not_in_flash_func(process_audio_frame)(void)
     }
 
 #if HSTX
-#if EXT_AUDIO_IS_ENABLED
-    bool audioJackConnected = Frens::isHeadPhoneJackConnected();
-#endif
-    for (int i = 0; i < samples; i++)
-    {
-        int l = audioFrameBuf[i];
-        int r = l;
-#if ENABLE_VU_METER
-        if (settings.flags.enableVUMeter) addSampleToVUMeter(l);
-#endif
-#if EXT_AUDIO_IS_ENABLED
-        if (settings.flags.useExtAudio || audioJackConnected)
-        {
-            EXT_AUDIO_ENQUEUE_SAMPLE(l, r);
-            continue;
-        }
-#endif
-        hstx_push_audio_sample(apply_dvi_gain_i32(l), apply_dvi_gain_i32(r));
-    }
+    audioFrameLen = samples; // sent by send_audio_frame(), at the same moment of every frame
 #else
 #if EXT_AUDIO_IS_ENABLED
     if (settings.flags.useExtAudio)
@@ -1523,7 +1540,10 @@ static void processPerFrame(void)
     // straight into the framebuffer as the VDP produces them, so the emulator has to
     // start its frame at the top of vblank - that keeps the writer ahead of the scanout
     // DMA for the whole frame and there is nothing to tear.
-    Frens::PaceFrames60fps(false);
+    Frens::PaceFrames60fps(false, false, true); // a frame per picture: 60 Hz, a real console 59.92
+#if HSTX
+    send_audio_frame();
+#endif
 
     Frens::pollHeadPhoneJack();
     EXT_AUDIO_POLL_HEADPHONE();
@@ -1761,6 +1781,9 @@ int main()
         start_tick_us = Frens::time_us();
         prevButtons[0] = prevButtons[1] = 0;
         key_done = false;
+#if HSTX
+        audioFrameLen = 0;                      // nothing left of the game before
+#endif
 
         // Emulation loop: run scanlines until the VDP says the frame is done, then
         // hand off audio and let processPerFrame pace us to the display.
