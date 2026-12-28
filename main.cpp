@@ -1595,31 +1595,37 @@ static void processPerFrame(void)
 // lives in the console GROMs. A small marker file gives it a menu entry like any other
 // title; selecting it boots the console with an empty cartridge slot.
 // =====================================================================================
-static void ensure_tibasic_marker(void)
+static void __attribute__((noinline)) ensure_tibasic_marker(void)
 {
     static const char *dirs[] = { "/roms/TI99", "/roms/ti99", "/roms" };
+    // On the heap: the stack is 4 KB, and main() stays active below everything else.
+    struct Buffers
+    {
+        FILINFO fno;
+        FIL fil;
+        char path[FF_MAX_LFN];
+    };
+    Buffers *b = (Buffers *)Frens::f_malloc(sizeof(Buffers));
 
     for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++)
     {
-        FILINFO fno;
-        if (f_stat(dirs[i], &fno) != FR_OK) continue;      // that rom folder does not exist
+        if (f_stat(dirs[i], &b->fno) != FR_OK) continue;   // that rom folder does not exist
 
-        char path[FF_MAX_LFN];
-        snprintf(path, sizeof(path), "%s/%s", dirs[i], TIBASIC_MARKER);
-        if (f_stat(path, &fno) == FR_OK) return;           // already there
+        snprintf(b->path, sizeof(b->path), "%s/%s", dirs[i], TIBASIC_MARKER);
+        if (f_stat(b->path, &b->fno) == FR_OK) break;      // already there
 
-        FIL fil;
-        if (f_open(&fil, path, FA_WRITE | FA_CREATE_NEW) == FR_OK)
+        if (f_open(&b->fil, b->path, FA_WRITE | FA_CREATE_NEW) == FR_OK)
         {
             // Content is never read - selecting the file by its extension is the signal.
             const char *note = "pico-994A: boots the console with no cartridge (TI BASIC)\n";
             UINT bw;
-            f_write(&fil, note, strlen(note), &bw);
-            f_close(&fil);
-            printf("[ti99] created %s\n", path);
+            f_write(&b->fil, note, strlen(note), &bw);
+            f_close(&b->fil);
+            printf("[ti99] created %s\n", b->path);
         }
-        return;
+        break;
     }
+    Frens::f_free(b);
 }
 
 static bool is_tibasic_selection(const char *path)

@@ -695,8 +695,7 @@ attached. Neither types anything while it is being held as part of one of the co
 above, so opening the settings menu does not put a 1 into the running game.
 
 The settings menu is opened with SELECT in the cartridge menu, or with SELECT + START while a
-cartridge is running. **Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is
-selected.
+cartridge is running. **Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. Changes are saved when the settings are closed, see [Graphical menu](#graphical-menu).
 
 When the settings menu is opened from the cartridge menu, it also offers **USB drive mode**,
 which shows the SD card on a computer as a USB drive, so cartridges, disks and tapes can be
@@ -713,6 +712,7 @@ the console restarts afterwards.
 
 - The settings, the lists of tapes and disks, and messages open in a panel. While a cartridge is
   running, its picture remains visible around and through the panel.
+- Changed settings are saved when the settings are closed, also when that is done with an entry such as *Quit game*. **UNDO** takes back the changes made since the settings were opened, and **DEFAULT** restores the default values; SELECT goes to these two buttons. A change that restarts the board asks for confirmation first.
 - **Cassette**, **Disk** and **Serial keyboard** are listed under *Emulator specific*.
 - The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*.
 - The picture of the splash screen shows a game playing on the monitor: the title screen of the
