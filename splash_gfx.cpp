@@ -22,6 +22,7 @@ void splashPage(MenuGfx::Splash &page)
         {nullptr, "994aGROM.bin"},
     };
     page.picture = &splashPicture;
+    page.clip = &splashPictureClip;
     page.title = "Pico-994A";
     page.subtitle = "TI-99/4A";
     page.credits = credits;

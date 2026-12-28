@@ -36,14 +36,15 @@ The menu is now graphical. The buttons work as before.
 - **Settings.** The settings are grouped, with switches and sliders. While a cartridge is running they open over the picture, which remains visible behind them. The lists of tapes and disks, the question for a tape name, the recently played games, the controller test, USB drive mode and messages have the same look. *Cassette*, *Disk* and *Serial keyboard* are under "Emulator specific".
 - **Cartridge list.** The list uses the full width of the screen.
 - **Themes.** Choose Dark, Light or NES grey with Theme in the settings menu. This replaces the two settings for the text and background color; colors chosen before are no longer used.
-- **Splash screen.** A new splash screen, with a short 8-bit tune. *Startup tune* in the settings menu turns it off.
+- **Splash screen.** A new splash screen, with a game playing on the monitor, a short 8-bit tune and a small firework. *Startup tune* in the settings menu turns it off.
 - **Button clicks.** The menu can click when a button is pressed. Turn it on with *Button clicks* in the settings menu.
-- **Reboot and System info.** Two new entries in the settings menu. *System info* shows the version, the board configuration, the available space on the SD card, in flash memory and in PSRAM, and a QR code with the link to GitHub.
+- **Reboot and System info.** Two new entries in the settings menu. *System info* shows the version, the board configuration, the available space on the SD card, in flash memory, in SRAM and in PSRAM, and a QR code with the link to GitHub.
 
 See [Graphical menu](https://github.com/PicoPlus-devel/pico-994A/blob/main/README.md#graphical-menu).
 
 ## Fixes
 
+- **Xbox One and Xbox 360 controllers.** The menu showed the names of the A and B buttons the wrong way round.
 - **Quit game and Reset game** in the settings menu no longer react to LEFT and RIGHT, only to the play button.
 - The settings menu no longer shows *Save/Load State*, which had no function: save states are not supported yet.
 - PicoPocket: the speaker no longer pops when sound starts and stops.

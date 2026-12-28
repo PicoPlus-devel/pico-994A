@@ -715,10 +715,13 @@ the console restarts afterwards.
   running, its picture remains visible around and through the panel.
 - **Cassette**, **Disk** and **Serial keyboard** are listed under *Emulator specific*.
 - The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*.
-- A short tune is played with the splash screen. On HDMI and DVI it starts 4 seconds after the
-  video signal, because a monitor needs a few seconds before it shows a picture. Any button closes
-  the splash screen and ends the tune. The tune can be turned off with **Startup tune** in the
-  settings menu.
+- The picture of the splash screen shows a game playing on the monitor: the title screen of the
+  computer and a few seconds of the game, repeated for as long as the splash screen is shown.
+- A short tune is played with the splash screen, and the line under the title ends in a firework
+  on its last chord. After that the title changes color. The menu then opens as a circle from
+  the firework. On HDMI and DVI the tune starts 4 seconds after the video signal, because a
+  monitor needs a few seconds before it shows a picture. Any button closes the splash screen and
+  ends the tune. The tune can be turned off with **Startup tune** in the settings menu.
 - With **Button clicks** in the settings menu, a short click is heard when a button is pressed in
   the menu. It is off by default.
 - **Reboot** restarts the board. While a cartridge is running the button must be pressed twice,
@@ -726,7 +729,7 @@ the console restarts afterwards.
   pico-bootLoader, where **Return to boot loader** does the same.
 - **System info** shows the version, the board the program was built for (its name and `HW_CONFIG`
   number), a QR code that links to this repository, and the available space and size of the SD card,
-  the flash memory and, when it is fitted, PSRAM.
+  the flash memory, the internal SRAM and, when it is fitted, PSRAM.
 
 ***
 
