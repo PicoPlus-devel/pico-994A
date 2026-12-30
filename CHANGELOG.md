@@ -33,6 +33,8 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 
 The menu is now graphical. The buttons work as before.
 
+![The graphical menu: cartridge list, settings during a game, list of disks and splash screen](https://github.com/PicoPlus-devel/pico-994A/raw/main/assets/screenshots/menu.png)
+
 - **Settings.** The settings are grouped, with switches and sliders. While a cartridge is running they open over the picture, which remains visible behind them. The lists of tapes and disks, the question for a tape name, the recently played games, the controller test, USB drive mode and messages have the same look. *Cassette*, *Disk* and *Serial keyboard* are under "Emulator specific".
 - **Cartridge list.** The list uses the full width of the screen.
 - **Themes.** Choose Dark, Light or NES grey with Theme in the settings menu. This replaces the two settings for the text and background color; colors chosen before are no longer used.
