@@ -1,6 +1,6 @@
 # CHANGELOG
 
-**v0.6** adds a graphical menu, with settings, tape and disk screens that open over the running program, three color themes and a splash screen with a tune.
+**v1.0** adds a graphical menu, with settings, tape and disk screens that open over the running program, three color themes and a splash screen with a tune.
 
 **pico-994A** is a Texas Instruments TI-99/4A emulator for RP2350 boards (Raspberry Pi Pico 2
 and variants), based on the [DS994a](https://github.com/wavemotion-dave/DS994a) emulation core
@@ -27,7 +27,7 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 > RP2350 only. The original Raspberry Pi Pico (RP2040) does not have enough memory for the
 > TI-99/4A.
 
-# v0.6
+# v1.0
 
 ## What's new
 
