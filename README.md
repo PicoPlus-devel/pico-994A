@@ -25,6 +25,40 @@ This project is part of a family of Raspberry Pi Pico emulator projects:
 There is also an all-in-one solution that runs several of these emulators from a single
 menu: [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader).
 
+## Screenshots
+
+<table>
+  <tr>
+    <td><img width="400" alt="The list of cartridges" src="assets/screenshots/list.png" /></td>
+    <td><img width="400" alt="The settings menu over a running game" src="assets/screenshots/settings.png" /></td>
+  </tr>
+  <tr>
+    <td align="center">Cartridge list</td>
+    <td align="center">Settings over the running game</td>
+  </tr>
+  <tr>
+    <td><img width="400" alt="The splash screen, with a television and the TI-99/4A" src="assets/screenshots/splash.png" /></td>
+    <td><img width="400" alt="Parsec on the emulator" src="assets/screenshots/game.png" /></td>
+  </tr>
+  <tr>
+    <td align="center">Splash screen</td>
+    <td align="center">Parsec</td>
+  </tr>
+</table>
+
+The menu is described under [Graphical menu](#graphical-menu).
+
+***
+
+<a id="setup-overview"></a>
+
+## Getting started
+
+1. **Choose a configuration.** The possible configurations are listed under [Supported hardware](#supported-hardware); the [setup section of the pico-infonesPlus README](https://github.com/PicoPlus-devel/pico-infonesPlus#setup) describes how to build and wire each of them. The boards and their pinouts are the same in both projects.
+2. **Flash the emulator.** Download the `.uf2` for your configuration from the [Releases](https://github.com/PicoPlus-devel/pico-994A/releases/latest) page; the table at the end of that page gives the file name for each board. Hold BOOTSEL, connect the board over USB, and copy the `.uf2` onto the `RP2350` drive that appears.
+3. **Prepare the SD card.** Format a microSD card as FAT32 (recommended) or exFAT. Copy the console BIOS files to `/bios/`; **nothing runs without them** (see [BIOS files](#bios-files)). Copy the cartridges (`.rpk`, or `.bin` sets) to `/roms/TI99`. Subfolders are supported. The cartridges and the BIOS files are not part of this project, and holding the rights to them is the user's responsibility.
+4. **Play.** Insert the card, connect a USB keyboard or a controller and power on the board. In the menu, **UP** and **DOWN** choose a cartridge, **A** starts it, and **SELECT** opens the settings menu. Most cartridges begin with a title screen that asks for a number: **SELECT** types 1 and **START** types 2. While a cartridge is running, **SELECT** + **START** opens the settings menu; see [Controls](#controls) and [Keyboard](#keyboard).
+
 ***
 
 ## What it emulates
@@ -48,14 +82,6 @@ menu: [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader).
 Not emulated yet: save states, SAMS memory expansion and the p-code card. See [Not yet done](#not-yet-done).
 
 ***
-
-## Setup Overview
-
-1. Prepare an SD card formatted as FAT32 (recommended) or exFAT.
-2. Put the console BIOS files in `/bios/` on the card - see [BIOS files](#bios-files).
-   **Nothing runs without them.**
-3. Transfer cartridges to the card, preferably in `/roms/TI99` (subdirectories work).
-4. Insert the SD card and use the menu to browse, select, and play.
 
 ## BIOS files
 

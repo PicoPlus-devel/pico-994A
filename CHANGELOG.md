@@ -21,7 +21,7 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
    hold **BOOTSEL** while connecting the board over USB, and copy the file to the drive that
    appears.
 
-[Full setup instructions are in the readme](https://github.com/PicoPlus-devel/pico-994A#setup-overview).
+[Full setup instructions are in the readme](https://github.com/PicoPlus-devel/pico-994A#getting-started).
 
 > [!IMPORTANT]
 > RP2350 only. The original Raspberry Pi Pico (RP2040) does not have enough memory for the
