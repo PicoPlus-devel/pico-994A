@@ -25,6 +25,40 @@ This project is part of a family of Raspberry Pi Pico emulator projects:
 There is also an all-in-one solution that runs several of these emulators from a single
 menu: [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader).
 
+## Screenshots
+
+<table>
+  <tr>
+    <td><img width="400" alt="The list of cartridges" src="assets/screenshots/list.png" /></td>
+    <td><img width="400" alt="The settings menu over a running game" src="assets/screenshots/settings.png" /></td>
+  </tr>
+  <tr>
+    <td align="center">Cartridge list</td>
+    <td align="center">Settings over the running game</td>
+  </tr>
+  <tr>
+    <td><img width="400" alt="The splash screen, with a television and the TI-99/4A" src="assets/screenshots/splash.png" /></td>
+    <td><img width="400" alt="Parsec on the emulator" src="assets/screenshots/game.png" /></td>
+  </tr>
+  <tr>
+    <td align="center">Splash screen</td>
+    <td align="center">Parsec</td>
+  </tr>
+</table>
+
+The menu is described under [Graphical menu](#graphical-menu).
+
+***
+
+<a id="setup-overview"></a>
+
+## Getting started
+
+1. **Choose a configuration.** The possible configurations are listed under [Supported hardware](#supported-hardware); the [setup section of the pico-infonesPlus README](https://github.com/PicoPlus-devel/pico-infonesPlus#setup) describes how to build and wire each of them. The boards and their pinouts are the same in both projects.
+2. **Flash the emulator.** Download the `.uf2` for your configuration from the [Releases](https://github.com/PicoPlus-devel/pico-994A/releases/latest) page; the table at the end of that page gives the file name for each board. Hold BOOTSEL, connect the board over USB, and copy the `.uf2` onto the `RP2350` drive that appears.
+3. **Prepare the SD card.** Format a microSD card as FAT32 (recommended) or exFAT. Copy the console BIOS files to `/bios/`; **nothing runs without them** (see [BIOS files](#bios-files)). Copy the cartridges (`.rpk`, or `.bin` sets) to `/roms/TI99`. Subfolders are supported. The cartridges and the BIOS files are not part of this project, and holding the rights to them is the user's responsibility.
+4. **Play.** Insert the card, connect a USB keyboard or a controller and power on the board. In the menu, **UP** and **DOWN** choose a cartridge, **A** starts it, and **SELECT** opens the settings menu. Most cartridges begin with a title screen that asks for a number: **SELECT** types 1 and **START** types 2. While a cartridge is running, **SELECT** + **START** opens the settings menu; see [Controls](#controls) and [Keyboard](#keyboard).
+
 ***
 
 ## What it emulates
@@ -48,14 +82,6 @@ menu: [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader).
 Not emulated yet: save states, SAMS memory expansion and the p-code card. See [Not yet done](#not-yet-done).
 
 ***
-
-## Setup Overview
-
-1. Prepare an SD card formatted as FAT32 (recommended) or exFAT.
-2. Put the console BIOS files in `/bios/` on the card - see [BIOS files](#bios-files).
-   **Nothing runs without them.**
-3. Transfer cartridges to the card, preferably in `/roms/TI99` (subdirectories work).
-4. Insert the SD card and use the menu to browse, select, and play.
 
 ## BIOS files
 
@@ -695,8 +721,7 @@ attached. Neither types anything while it is being held as part of one of the co
 above, so opening the settings menu does not put a 1 into the running game.
 
 The settings menu is opened with SELECT in the cartridge menu, or with SELECT + START while a
-cartridge is running. **Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. The color palette is shown only while one of the two menu color entries is selected, which leaves room for more entries on one page. In the settings menu, press SELECT on any setting to jump straight to the SAVE/CANCEL/DEFAULT row. Changes are only applied when **SAVE** is
-selected.
+cartridge is running. **Overscan fix in menu** is meant for TVs that cut off the edges of the picture: **Rows** leaves the top and bottom text rows of the menus blank, **Rows & columns** also leaves the first and last columns blank. The effect is shown while the setting is changed, and it applies to the menus only, not to the game picture. Changes are saved when the settings are closed, see [Graphical menu](#graphical-menu).
 
 When the settings menu is opened from the cartridge menu, it also offers **USB drive mode**,
 which shows the SD card on a computer as a USB drive, so cartridges, disks and tapes can be
@@ -704,6 +729,33 @@ added without taking the card out. Eject the drive on the computer when finished
 cartridge list is re-read on the way out. On boards where the controllers share the USB port
 with the computer, a USB controller or keyboard cannot be used while the card is mounted, and
 the console restarts afterwards.
+
+***
+
+## Graphical menu
+
+![The graphical menu: cartridge list, settings during a game, list of disks and splash screen](assets/screenshots/menu.png)
+
+- The settings, the lists of tapes and disks, and messages open in a panel. While a cartridge is
+  running, its picture remains visible around and through the panel.
+- Changed settings are saved when the settings are closed, also when that is done with an entry such as *Quit game*. **UNDO** takes back the changes made since the settings were opened, and **DEFAULT** restores the default values; SELECT goes to these two buttons. A change that restarts the board asks for confirmation first.
+- **Cassette**, **Disk** and **Serial keyboard** are listed under *Emulator specific*.
+- The colors are selected with **Theme** in the settings menu: *Dark*, *Light* or *NES grey*.
+- The picture of the splash screen shows a game playing on the monitor: the title screen of the
+  computer and a few seconds of the game, repeated for as long as the splash screen is shown.
+- A short tune is played with the splash screen, and the line under the title ends in a firework
+  on its last chord. After that the title changes color. The menu then opens as a circle from
+  the firework. On HDMI and DVI the tune starts 4 seconds after the video signal, because a
+  monitor needs a few seconds before it shows a picture. Any button closes the splash screen and
+  ends the tune. The tune can be turned off with **Startup tune** in the settings menu.
+- With **Button clicks** in the settings menu, a short click is heard when a button is pressed in
+  the menu. It is off by default.
+- **Reboot** restarts the board. While a cartridge is running the button must be pressed twice,
+  because work that has not been saved is lost. The entry is not present when running under
+  pico-bootLoader, where **Return to boot loader** does the same.
+- **System info** shows the version, the board the program was built for (its name and `HW_CONFIG`
+  number), a QR code that links to this repository, and the available space and size of the SD card,
+  the flash memory, the internal SRAM and, when it is fitted, PSRAM.
 
 ***
 
@@ -930,6 +982,12 @@ cd pico-994A
 - Support for the **Pico Computer 3** by [javavi](https://github.com/javavi).
 - The **PCB for the Waveshare RP2350-PiZero** was designed by Liu Szuping
   ([szuping](https://github.com/szuping)).
+
+### Use of AI
+
+[Anthropic Claude Opus](https://www.anthropic.com/claude/opus) assisted with the Pico port of the
+DS994a emulation core, code optimizations, the graphical menu with the picture and the tune of its
+splash screen, and the documentation.
 
 See [LICENSE](LICENSE) for the full terms - in particular, the emulation core is used
 under a **non-commercial** licence, which is stricter than the GPL cores in the sibling
